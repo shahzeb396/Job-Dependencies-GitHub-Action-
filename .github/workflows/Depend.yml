@@ -1,0 +1,15 @@
+name: Job Dependencies
+
+on: [push]
+
+jobs:
+  first:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "First job done"
+
+  second:
+    runs-on: ubuntu-latest
+    needs: first
+    steps:
+      - run: echo "Second job waits for first"
